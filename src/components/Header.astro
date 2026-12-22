@@ -4,6 +4,7 @@ import logo from '../assets/logo.png';
 const ici = Astro.url.pathname.replace(/\.html$/, '');
 const liens = [
   ['/carte', 'La carte'],
+  ['/#resto', 'Le resto'],
   ['/#menu', 'Compose ton menu'],
   ['/#venir', 'Nous trouver'],
   ['/allergenes', 'Allergènes'],
@@ -33,8 +34,9 @@ const liens = [
   nav.large { margin-left: auto; }
   ul { list-style: none; padding: 0; margin: 0; }
   .large ul { display: flex; gap: 28px; }
-  .large a { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.0625rem; padding: 12px 0; display: block; border-bottom: 3px solid transparent; }
+  .large a { white-space: nowrap; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.0625rem; padding: 12px 0; display: block; border-bottom: 3px solid transparent; }
   .large a:hover, .large a[aria-current] { border-color: var(--jaune); }
+  @media (max-width: 1040px) { .tete-in { gap: 20px; } .large ul { gap: 16px; } }
   .etat, .burger { display: none; }
   #nav-mobile { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 88px var(--marge) 40px; color: var(--nuit); background-color: var(--orange); background-image: var(--trame-orange); background-size: 8px 8px; }
   #nav-mobile:popover-open { animation: descend .3s cubic-bezier(.2, 1, .4, 1); }

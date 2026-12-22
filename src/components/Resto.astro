@@ -1,0 +1,40 @@
+---
+// Présentation du restaurant et de son concept. Les slogans viennent des affiches du client.
+import { Image } from 'astro:assets';
+import poulet from '../assets/produits/poulet-entier.png';
+import { site, euros } from '../data/site';
+import { formule } from '../data/menu';
+---
+<section class="zone resto" id="resto">
+  <div class="in">
+    <div class="visuel">
+      <Image src={poulet} alt="Poulet entier braisé" widths={[420, 678]} sizes="(max-width: 860px) 80vw, 40vw" loading="lazy" />
+      <p class="bloc rouge">Le meilleur<br /><b>poulet</b><br />de la capitale</p>
+    </div>
+    <div class="mots">
+      <h2 class="bloc">Le poulet braisé de Puteaux</h2>
+      <p>Chez {site.nom}, tout tourne autour du poulet. Braisé, il se prend entier, en demi ou au morceau. Il y a aussi des tenders, des donut's et des bricks pour les petites faims.</p>
+      <p>À côté, tu mets des allocos, du riz thaï ou des pâtes à la crème. Et pour boire, un bissap, une citronnade ou un jus de gingembre.</p>
+      <ul>
+        <li><b>Halal</b> toute la carte</li>
+        <li><b>{euros(formule.prix)}</b> le menu avec boisson</li>
+        <li><b>11h à 23h</b> tous les jours</li>
+      </ul>
+      <a class="btn btn-or" href="#venir">Viens nous voir</a>
+    </div>
+  </div>
+</section>
+<style>
+  .resto { background: var(--bordeaux); color: #fff; overflow: clip; }
+  .in { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(36px, 6vw, 88px); align-items: center; }
+  .visuel { position: relative; aspect-ratio: 1; display: grid; place-items: center; isolation: isolate; }
+  .visuel::before { content: ''; position: absolute; inset: 4%; z-index: -1; border-radius: 50%; background-color: var(--orange); background-image: var(--trame-orange); background-size: 8px 8px; box-shadow: 0 0 0 6px var(--nuit), 0 0 0 12px var(--jaune); }
+  .visuel img { width: 108%; max-width: none; transform: translateY(-4%) rotate(-5deg); height: auto; filter: drop-shadow(0 22px 16px #3b1400aa); }
+  .visuel p { position: absolute; right: 0; bottom: 2%; margin: 0; font-size: clamp(1.5rem, 2.7vw, 2.3rem); text-align: center; transform: rotate(-6deg); }
+  .visuel b { font-size: 1.75em; font-weight: 900; }
+  h2 { font-size: clamp(2.7rem, 5.6vw, 4.8rem); margin: 0 0 clamp(28px, 3vw, 40px); }
+  .mots > p { font-size: 1.25rem; max-width: 54ch; margin: 0 0 16px; }
+  ul { list-style: none; margin: 30px 0 32px; padding: 0; display: flex; flex-wrap: wrap; gap: 18px 36px; }
+  li { font-weight: 700; } li b { display: block; font: 700 2.3rem/1 var(--titre); color: var(--jaune); text-transform: uppercase; }
+  @media (max-width: 860px) { .in { grid-template-columns: 1fr; } .visuel { width: min(100%, 440px); margin-inline: auto; } }
+</style>

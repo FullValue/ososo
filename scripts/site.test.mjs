@@ -82,3 +82,9 @@ test('JSON-LD valide', () => {
   assert.equal(j['@type'], 'Restaurant');
   assert.equal(j.hasMenu.hasMenuSection.length, 6);
 });
+
+test('accueil : le resto est présenté et les deux stores sont annoncés', () => {
+  const h = lire('index.html');
+  assert.match(h, /id="resto"/);
+  for (const nom of ['App Store', 'Google Play']) assert.ok(h.includes(nom), nom);
+});

@@ -70,7 +70,7 @@ const CLE = 'ososo-appli', DELAI = 14 * 86_400_000;
 const memoire = { lire: () => { try { return Number(localStorage.getItem(CLE)); } catch { return 0; } }, noter: () => { try { localStorage.setItem(CLE, String(Date.now())); } catch { /* stockage refusé */ } } };
 const fermerAppli = () => { appli.hidden = true; memoire.noter(); };
 $('[data-appli-fermer]')!.addEventListener('click', fermerAppli);
-$('a', appli)?.addEventListener('click', memoire.noter);
+$$('.appli a').forEach((a) => a.addEventListener('click', memoire.noter));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !appli.hidden && !$('dialog[open]')) fermerAppli(); });
 $$('[data-appli-ouvrir]').forEach((b) => b.addEventListener('click', () => { appli.hidden = false; $<HTMLElement>('[data-appli-fermer]')!.focus(); }));
 if (appli.hasAttribute('data-auto') && Date.now() - memoire.lire() > DELAI) {

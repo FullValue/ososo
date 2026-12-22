@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import Compose from '../components/Compose.astro';
 import Produit from '../components/Produit.astro';
 import Familles from '../components/Familles.astro';
+import Resto from '../components/Resto.astro';
 import Plan from '../components/Plan.astro';
 import { poulets } from '../data/menu';
 import { restaurant } from '../data/schema';
@@ -21,6 +22,8 @@ const bande = Array.from({ length: 8 });
       <Familles />
     </div>
   </section>
+
+  <Resto />
 
   <Compose />
 

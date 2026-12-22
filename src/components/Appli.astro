@@ -1,5 +1,5 @@
 ---
-// Annonce de l'application. Dès que `site.appli.ios` ou `.android` est rempli, les boutons de téléchargement remplacent « bientôt ».
+// Annonce de l'application. Dès que `site.appli.ios` ou `.android` est rempli, le bouton du store devient un vrai lien ; sans lien, il affiche « Bientôt sur ».
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import poulet from '../assets/poulet-hero.png';
@@ -8,6 +8,7 @@ interface Props { auto?: boolean }
 const { auto = false } = Astro.props;
 const { ios, android } = site.appli;
 const sortie = Boolean(ios || android);
+const stores = [{ nom: 'App Store', lien: ios }, { nom: 'Google Play', lien: android }];
 ---
 <aside class="appli" id="appli" role="dialog" aria-labelledby="appli-titre" data-auto={auto ? '' : undefined} hidden>
   <button type="button" class="fermer" data-appli-fermer aria-label="Fermer">×</button>
@@ -18,9 +19,19 @@ const sortie = Boolean(ios || android);
   <div class="texte-appli">
     <h2 id="appli-titre" class="bloc rouge">{sortie ? "L'appli est là" : "L'appli arrive"}</h2>
     <p>{sortie ? 'Commande et cumule tes points depuis ton téléphone.' : 'Commande et fidélité, bientôt sur ton téléphone.'}</p>
-    {ios && <a class="btn btn-nuit" href={ios} rel="noopener">App Store</a>}
-    {android && <a class="btn btn-nuit" href={android} rel="noopener">Google Play</a>}
-    {!sortie && <a class="btn btn-nuit" href={site.liens.instagram} rel="noopener">Suis la sortie sur Insta</a>}
+    <div class="stores">
+      {stores.map(({ nom, lien }) => {
+        const Balise = lien ? 'a' : 'span';
+        return (
+          <Balise class="store" href={lien ?? undefined} rel={lien ? 'noopener' : undefined}>
+            {nom === 'App Store'
+              ? <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg>
+              : <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d2ff" d="M3 1.6v20.8L13.4 12z" /><path fill="#00e676" d="M3 1.6 13.4 12l3.3-3.3z" /><path fill="#ff3a44" d="M3 22.4 13.4 12l3.3 3.3z" /><path fill="#ffce00" d="m16.7 8.7 5 2.4c.8.4.8 1.4 0 1.8l-5 2.4L13.4 12z" /></svg>}
+            <span><small>{lien ? 'Télécharger sur' : 'Bientôt sur'}</small>{nom}</span>
+          </Balise>
+        );
+      })}
+    </div>
   </div>
 </aside>
 <style>
@@ -34,7 +45,10 @@ const sortie = Boolean(ios || android);
   .poulet { position: absolute; left: -10px; bottom: -14px; width: 148px; max-width: none; height: auto; filter: drop-shadow(0 8px 6px #3b140088); }
   h2 { font-size: 2.35rem; margin: 6px 40px 14px 0; }
   p { margin: 0 0 14px; font-weight: 700; font-size: 1.125rem; line-height: 1.3; }
-  .btn { font-size: 1.2rem; margin: 0 6px 6px 0; }
+  .stores { display: flex; flex-wrap: wrap; gap: 8px; }
+  .store { flex: 1 1 128px; display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 6px 10px; border-radius: 10px; background: #000; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.125rem; line-height: 1.05; white-space: nowrap; }
+  .store svg { width: 24px; height: 24px; flex: none; } .store small { display: block; font-size: .8125rem; font-weight: 500; margin-bottom: 2px; }
+  a.store { transition: transform .15s; } a.store:hover { transform: translateY(-2px); }
   .fermer { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--nuit); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
   @media (max-width: 860px) { .appli { right: 12px; bottom: calc(92px + env(safe-area-inset-bottom)); } }
   @media (max-width: 420px) { .appli { grid-template-columns: 104px 1fr; gap: 12px; } h2 { font-size: 1.95rem; } .ecran { width: 94px; } .poulet { width: 122px; } }
