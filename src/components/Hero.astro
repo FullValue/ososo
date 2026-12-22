@@ -41,6 +41,8 @@ import ailes from '../assets/ailes-hero.png';
   .ailes { left: 0; top: 0; width: 21vw; max-width: 330px; z-index: -1; }
   .pilon { left: 0; bottom: 0; width: 35vw; max-width: 590px; filter: drop-shadow(0 18px 18px #2a0c0099); animation: gauche .7s .1s cubic-bezier(.2, 1.2, .3, 1) backwards; }
   .poulet { right: 0; bottom: 3%; width: 39vw; max-width: 650px; filter: drop-shadow(0 22px 18px #2a0c00aa); animation: droite .7s .1s cubic-bezier(.2, 1.2, .3, 1) backwards; }
+  .pilon { translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -8px); } .poulet { translate: calc(var(--mx, 0) * 20px) calc(var(--my, 0) * 10px); }
+  .pilon, .poulet { transition: translate .4s ease-out; }
   @keyframes gauche { from { transform: translateX(-70%) rotate(-14deg); } }
   @keyframes droite { from { transform: translateX(75%) rotate(10deg); } }
 

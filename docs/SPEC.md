@@ -7,6 +7,9 @@
 - [x] Adresse, horaires, plan, transports, livraison : page d'accueil
 - [x] Allergènes conformes à la fiche du restaurant : page `/allergenes`
 - [x] Mentions légales et confidentialité
+- [x] Fiche par plat avec lien direct, barre de rubriques, barre de commande mobile
+- [x] Préloader avec logo animé, une fois par visite, désactivé si l'animation est réduite
+- [x] Annonce de l'application mobile, au plus une fois tous les 14 jours
 - [ ] Informations légales manquantes fournies : `npm run check:prod`
 - [ ] Mise en ligne, après accord
 

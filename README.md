@@ -18,6 +18,7 @@ Si le build se fige sans message, le dossier est probablement synchronisé par i
 |---|---|
 | Prix, plats, allergènes | `src/data/menu.ts` |
 | Téléphone, e-mail, horaires, liens, infos légales | `src/data/site.ts` |
+| Liens App Store et Google Play | `appli` dans `src/data/site.ts` (l'annonce passe seule de « arrive » à « est là ») |
 | Photos des plats | `src/assets/produits/` (PNG détourés) |
 
 Un allergène inconnu se note `null`, jamais une liste vide : le site affiche alors « À demander à l'équipe ».

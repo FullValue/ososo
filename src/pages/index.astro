@@ -3,20 +3,22 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Compose from '../components/Compose.astro';
 import Produit from '../components/Produit.astro';
+import Familles from '../components/Familles.astro';
 import Plan from '../components/Plan.astro';
 import { poulets } from '../data/menu';
 import { restaurant } from '../data/schema';
 const rois = poulets.slice(0, 2);
-const vedettes = ['cuisse', 'tenders', 'donut', 'brick'].map((id) => poulets.find((p) => p.id === id)!);
+const vedettes = ['tenders', 'donut', 'brick', 'cuisse', 'ailes', 'pilon', 'saucisse', 'blanc'].map((id) => poulets.find((p) => p.id === id)!);
 const bande = Array.from({ length: 8 });
 ---
-<Base titre="O'Soso Poulet, poulet braisé halal à Puteaux (92)" description="Poulet entier braisé à 8 €, demi-poulet à 4,50 €, menu complet à 7,50 €. O'Soso Poulet, 71 rue de la République à Puteaux, tous les jours de 11h à 23h." jsonLd={restaurant(Astro.site!)}>
+<Base promo titre="O'Soso Poulet, poulet braisé halal à Puteaux (92)" description="Poulet entier braisé à 8 €, demi-poulet à 4,50 €, menu complet à 7,50 €. O'Soso Poulet, 71 rue de la République à Puteaux, tous les jours de 11h à 23h." jsonLd={restaurant(Astro.site!)}>
   <Hero />
   <div class="bande" aria-hidden="true"><div>{bande.map(() => <span>Ici, le poulet est roi</span>)}</div></div>
 
   <section class="zone creme rois">
     <div class="in">
       <ul class="duo">{rois.map((p) => <Produit p={p} grand niveau="h2" />)}</ul>
+      <Familles />
     </div>
   </section>
 
@@ -24,8 +26,8 @@ const bande = Array.from({ length: 8 });
 
   <section class="zone creme">
     <div class="in">
-      <h2 class="bloc rouge envie">Et pour les petites faims</h2>
-      <ul class="grille">{vedettes.map((p) => <Produit p={p} />)}</ul>
+      <div class="entete" data-promo><h2 class="bloc rouge envie">Et pour les petites faims</h2><div class="fleches"><button type="button" data-rail="-1" aria-label="Plats précédents">←</button><button type="button" data-rail="1" aria-label="Plats suivants">→</button></div></div>
+      <ul class="rail" tabindex="0" aria-label="Petites faims">{vedettes.map((p) => <Produit p={p} />)}</ul>
       <p class="suite"><a class="btn btn-nuit" href="/carte">Toute la carte</a></p>
     </div>
   </section>
@@ -54,6 +56,11 @@ const bande = Array.from({ length: 8 });
   .rois { overflow: clip; padding-top: clamp(80px, 9vw, 120px); }
   .duo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px clamp(24px, 5vw, 72px); align-items: end; }
   .envie { font-size: clamp(2.5rem, 6vw, 4.8rem); margin: 0 0 clamp(36px, 5vw, 60px); }
+  .entete { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+  .fleches { display: flex; gap: 8px; margin-bottom: clamp(36px, 5vw, 60px); } .fleches button { width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--nuit); color: var(--jaune); font-size: 1.6rem; line-height: 1; cursor: pointer; transition: opacity .2s, transform .15s; } .fleches button:disabled { opacity: .3; cursor: default; } .fleches button:not(:disabled):hover { transform: scale(1.08); }
+  .rail { list-style: none; margin: 0 calc(-1 * var(--marge)); padding: 16px var(--marge) 24px; display: grid; grid-auto-flow: column; grid-auto-columns: clamp(190px, 23%, 290px); gap: clamp(16px, 3vw, 40px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--marge); scrollbar-width: none; }
+  .rail > :global(li) { scroll-snap-align: start; }
+  @media (max-width: 640px) { .rail { grid-auto-columns: 58%; } .fleches { display: none; } }
   .suite { text-align: center; margin: 56px 0 0; }
   .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: start; }
   .faq h2 { font-size: clamp(2.7rem, 5.4vw, 4.6rem); margin: 0; }

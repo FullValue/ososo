@@ -15,11 +15,11 @@ const p0 = poulets.find((p) => p.id === 'cuisse')!.prix + accompagnements[0].pri
     <form data-compose>
       <fieldset>
         <legend>Choisis ta viande</legend>
-        {formule.viandes.map((v) => <label><input type="radio" name="viande" value={v.id} data-label={v.label} /><span>{v.label}</span></label>)}
+        {formule.viandes.map((v) => <label><input type="radio" name="viande" value={v.id} data-label={v.label} /><span><Image src={photo(v.image)} alt="" width={120} loading="lazy" />{v.label}</span></label>)}
       </fieldset>
       <fieldset>
         <legend>Choisis ton accompagnement</legend>
-        {formule.accompagnements.map((a) => <label><input type="radio" name="accompagnement" value={a.id} data-label={a.label} /><span>{a.label}</span></label>)}
+        {formule.accompagnements.map((a) => <label><input type="radio" name="accompagnement" value={a.id} data-label={a.label} /><span><Image src={photo(a.image)} alt="" width={120} loading="lazy" />{a.label}</span></label>)}
       </fieldset>
       <div class="ecran">
         <Image class="tele" src={tv} alt="" width={441} loading="lazy" />
@@ -39,7 +39,7 @@ const p0 = poulets.find((p) => p.id === 'cuisse')!.prix + accompagnements[0].pri
       <div class="recap">
         <p aria-live="polite" data-recap>Une viande, un accompagnement, une boisson.</p>
         <p class="calcul">À la carte, le même repas coûte {euros(p0)}.</p>
-        <button type="button" class="btn btn-nuit" data-commander>Commander</button>
+        <div class="boutons"><button type="button" class="btn btn-nuit" data-commander>Commander</button><button type="button" class="btn hasard" data-hasard>Choisis pour moi</button></div>
       </div>
     </form>
   </div>
@@ -53,8 +53,10 @@ const p0 = poulets.find((p) => p.id === 'cuisse')!.prix + accompagnements[0].pri
   legend { font: 700 1.95rem/.95 var(--titre); text-transform: uppercase; padding: 0; margin-bottom: 14px; min-height: 1.9em; display: flex; align-items: flex-end; }
   label { display: block; position: relative; margin-bottom: 8px; cursor: pointer; }
   input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  label span { display: block; background: #4a2d05; color: #fff; font: 700 1.4rem/1.05 var(--titre); letter-spacing: .02em; padding: 15px 16px 12px; border-radius: 8px; text-transform: uppercase; transition: background .15s, transform .15s; }
-  label:hover span { background: #2f1c02; }
+  label span { display: flex; align-items: center; gap: 12px; min-height: 60px; background: #4a2d05; color: #fff; font: 700 1.4rem/1.05 var(--titre); letter-spacing: .02em; padding: 4px 16px 4px 10px; border-radius: 8px; text-transform: uppercase; transition: background .15s, transform .15s; }
+  label span :global(img) { width: 58px; height: 50px; object-fit: contain; flex: none; transition: transform .35s cubic-bezier(.2, 1.7, .4, 1); }
+  label:hover span { background: #2f1c02; } label:hover :global(img), input:checked + span :global(img) { transform: rotate(-10deg) scale(1.2); }
+  .boutons { display: flex; flex-wrap: wrap; gap: 10px; } .hasard { background: none; box-shadow: inset 0 0 0 3px var(--nuit); color: var(--nuit); }
   input:checked + span { background: var(--nuit); color: var(--jaune); transform: translateX(8px); box-shadow: 0 0 0 3px #fff; }
   input:focus-visible + span { outline: 4px solid #fff; outline-offset: 3px; }
   .ecran { position: relative; width: 100%; max-width: 441px; aspect-ratio: 441 / 416; grid-column: 3; grid-row: 1 / 3; container-type: inline-size; justify-self: center; }
@@ -69,6 +71,8 @@ const p0 = poulets.find((p) => p.id === 'cuisse')!.prix + accompagnements[0].pri
   .viande :global(img) { position: absolute; width: 100%; height: auto; }
   .viande[data-n='3'] :global(img), .viande[data-n='4'] :global(img) { width: 62%; }
   .viande[data-n] :global(img:nth-child(2)) { left: 38%; top: 16%; } .viande[data-n] :global(img:nth-child(3)) { left: 10%; top: 42%; } .viande[data-n] :global(img:nth-child(4)) { left: 48%; top: 50%; }
+  .viande.on, .acc.on { animation: tombe .5s .12s cubic-bezier(.3, 1.4, .5, 1) backwards; } .acc.on { animation-delay: .2s; }
+  @keyframes tombe { from { translate: 0 -230px; rotate: 24deg; } }
   .neige { position: absolute; inset: 0; opacity: 0; background: repeating-linear-gradient(0deg, #fff 0 2px, #222 2px 4px, #aaa 4px 5px); }
   .zap .neige { animation: zap .28s steps(4); }
   @keyframes zap { 0% { opacity: .95; background-position: 0 0; } 60% { opacity: .7; background-position: 0 37px; } 100% { opacity: 0; background-position: 0 91px; } }
@@ -78,6 +82,9 @@ const p0 = poulets.find((p) => p.id === 'cuisse')!.prix + accompagnements[0].pri
   @media (max-width: 1080px) { form { grid-template-columns: 1fr 1fr; grid-template-rows: none; } .ecran, .recap { grid-column: auto; grid-row: auto; } }
   @media (max-width: 620px) {
     form { grid-template-columns: 1fr; } legend { min-height: 0; }
-    .ecran { max-width: 340px; }
+    .ecran { max-width: 290px; order: -1; }
+    fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } legend { grid-column: 1 / -1; margin-bottom: 10px; } label { margin: 0; } input:checked + span { transform: none; }
+    label span { flex-direction: column; justify-content: center; text-align: center; height: 100%; gap: 5px; font-size: 1.2rem; padding: 10px 8px; } label span :global(img) { width: 84px; height: 62px; }
+    label:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
   }
 </style>

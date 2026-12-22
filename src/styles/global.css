@@ -5,6 +5,7 @@
   --jaune: #ffc931;
   --creme: #ece6cf;
   --bordeaux: #7c1406;
+  --tete: 84px;
   --marge: clamp(16px, 4vw, 48px);
   --titre: 'Passion One', Impact, sans-serif;
   --texte: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
@@ -14,7 +15,9 @@
   --trame-nuit: radial-gradient(circle at 25% 25%, #17387388 1.2px, transparent 1.7px), radial-gradient(circle at 75% 75%, #17387388 1.2px, transparent 1.7px);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+/* Fondu entre les pages, là où le navigateur le gère */
+@view-transition { navigation: auto; }
+html { scroll-padding-top: var(--tete); -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 500 1.0625rem/1.5 var(--texte); color: var(--nuit); background: var(--nuit); }
 /* Les titres inclinés et la bande dépassent : on coupe ici, pas sur body (sinon le mobile élargit la page) */
 main, footer { overflow-x: clip; }
@@ -60,7 +63,10 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 960px) { .grille { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 640px) { .grille { grid-template-columns: repeat(2, 1fr); } }
 
-@media (max-width: 860px) { html { scroll-padding-top: 108px; } }
+html:has(.rayons) { scroll-padding-top: calc(var(--tete) + 72px); }
+@media (max-width: 860px) { :root { --tete: 68px; } body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
+html:has(dialog[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* Pages de texte */
 .texte { max-width: 720px; margin-inline: auto; font-size: 1.125rem; line-height: 1.6; }

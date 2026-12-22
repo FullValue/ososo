@@ -12,28 +12,41 @@ const liens = [
 <header class="tete">
   <div class="tete-in">
     <a href="/" class="tete-logo"><Image src={logo} alt="O'Soso Poulet, accueil" width={118} densities={[1, 2]} loading="eager" /></a>
-    <nav aria-label="Navigation principale">
-      <ul>
-        {liens.map(([href, t]) => <li><a href={href} aria-current={ici === href ? 'page' : undefined}>{t}</a></li>)}
-      </ul>
+    <nav class="large" aria-label="Navigation principale">
+      <ul>{liens.map(([href, t]) => <li><a href={href} aria-current={ici === href ? 'page' : undefined}>{t}</a></li>)}</ul>
     </nav>
-    <button type="button" class="btn btn-or" data-commander>Commander</button>
+    <button type="button" class="btn btn-or large" data-commander>Commander</button>
+    <a class="etat" href="/#venir" data-etat hidden></a>
+    <button type="button" class="burger" popovertarget="nav-mobile" aria-label="Menu"><i></i><i></i><i></i></button>
   </div>
 </header>
+<div id="nav-mobile" popover>
+  <button type="button" class="fermer" popovertarget="nav-mobile" popovertargetaction="hide" aria-label="Fermer le menu">×</button>
+  <nav aria-label="Navigation mobile">
+    <ul>{liens.map(([href, t]) => <li><a href={href} aria-current={ici === href ? 'page' : undefined}>{t}</a></li>)}<li><button type="button" data-appli-ouvrir>L'appli</button></li></ul>
+  </nav>
+</div>
 <style>
-  .tete { position: sticky; top: 0; z-index: 20; background: var(--nuit); color: #fff; border-bottom: 4px solid var(--orange); }
-  .tete-in { max-width: 1320px; margin: auto; padding: 8px var(--marge); display: flex; align-items: center; gap: 32px; }
+  .tete { position: sticky; top: 0; z-index: 20; background: var(--nuit); color: #fff; border-bottom: 4px solid var(--orange); height: var(--tete); }
+  .tete-in { max-width: 1320px; height: 100%; margin: auto; padding: 0 var(--marge); display: flex; align-items: center; gap: 32px; }
   .tete-logo img { display: block; width: 92px; height: auto; }
-  nav { margin-left: auto; }
-  ul { display: flex; gap: 28px; list-style: none; padding: 0; margin: 0; }
-  nav a { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.0625rem; padding: 12px 0; display: block; border-bottom: 3px solid transparent; }
-  nav a:hover, nav a[aria-current] { border-color: var(--jaune); }
+  nav.large { margin-left: auto; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  .large ul { display: flex; gap: 28px; }
+  .large a { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.0625rem; padding: 12px 0; display: block; border-bottom: 3px solid transparent; }
+  .large a:hover, .large a[aria-current] { border-color: var(--jaune); }
+  .etat, .burger { display: none; }
+  #nav-mobile { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 88px var(--marge) 40px; color: var(--nuit); background-color: var(--orange); background-image: var(--trame-orange); background-size: 8px 8px; }
+  #nav-mobile:popover-open { animation: descend .3s cubic-bezier(.2, 1, .4, 1); }
+  @keyframes descend { from { transform: translateY(-100%); } }
+  #nav-mobile li { border-bottom: 3px solid var(--nuit); }
+  #nav-mobile li a, #nav-mobile li button { display: block; width: 100%; text-align: left; border: 0; background: none; cursor: pointer; font: 700 2.5rem/1 var(--titre); text-transform: uppercase; color: inherit; text-decoration: none; padding: 18px 0 14px; }
+  #nav-mobile [aria-current] { color: var(--bordeaux) !important; }
+  .fermer { position: absolute; right: var(--marge); top: 14px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--nuit); color: #fff; font-size: 1.9rem; line-height: 1; cursor: pointer; }
   @media (max-width: 860px) {
-    .tete-in { flex-wrap: wrap; gap: 0 16px; justify-content: space-between; padding-bottom: 0; }
-    .tete-logo img { width: 76px; }
-    nav { order: 3; width: calc(100% + 2 * var(--marge)); margin: 4px calc(-1 * var(--marge)) 0; overflow-x: auto; scrollbar-width: none; }
-    ul { gap: 15px; padding: 0 var(--marge); width: max-content; }
-    nav a { font-size: .9688rem; padding: 12px 0; }
-    .btn { font-size: 1.2rem; padding: .7em .9em .6em; }
+    .large { display: none; }
+    .tete-in { gap: 14px; } .tete-logo { margin-right: auto; } .tete-logo img { width: 74px; }
+    .etat:not([hidden]) { display: block; background: var(--jaune); color: var(--nuit); font-weight: 700; text-decoration: none; padding: 6px 12px; border-radius: 6px; } .etat[data-ferme] { background: var(--bordeaux); color: #fff; }
+    .burger { display: grid; gap: 6px; place-content: center; width: 48px; height: 48px; border: 0; background: none; cursor: pointer; } .burger i { width: 28px; height: 4px; border-radius: 2px; background: #fff; }
   }
 </style>

@@ -55,6 +55,16 @@ test('les plats et leurs prix sont sur la carte', () => {
   assert.equal(new Set(produits.map((p) => p.id)).size, produits.length);
 });
 
+test('chaque plat photographié a sa fiche, avec allergènes ou renvoi vers l’équipe', () => {
+  const h = lire('carte.html');
+  for (const p of [...poulets, ...accompagnements, ...desserts]) {
+    const fiche = h.split(`data-plat="${p.id}"`)[1]?.split('</article>')[0];
+    assert.ok(fiche, p.nom);
+    if (p.allergenes) for (const a of p.allergenes) assert.ok(fiche.includes(a), `${p.nom} : ${a}`);
+    else assert.match(fiche, /Demande à l/, p.nom);
+  }
+});
+
 test('allergènes : libellés connus et lignes vides jamais présentées comme sûres', () => {
   for (const p of produits) for (const a of p.allergenes ?? []) assert.ok(ALLERGENES.includes(a));
   for (const p of produits) assert.notDeepEqual(p.allergenes, [], `${p.nom} : utiliser null si non renseigné`);

@@ -8,3 +8,6 @@ dist/
 !.env.example
 .DS_Store
 *.log
+
+# Originaux et devis du client : le dépôt est public, ne pas les versionner
+/client/

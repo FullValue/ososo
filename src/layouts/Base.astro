@@ -8,10 +8,13 @@ import titreFont from '@fontsource/passion-one/files/passion-one-latin-900-norma
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Commander from '../components/Commander.astro';
+import BarreMobile from '../components/BarreMobile.astro';
+import Intro from '../components/Intro.astro';
+import Appli from '../components/Appli.astro';
 import { site } from '../data/site';
 
-interface Props { titre: string; description: string; jsonLd?: object; noindex?: boolean }
-const { titre, description, jsonLd, noindex = false } = Astro.props;
+interface Props { titre: string; description: string; jsonLd?: object; noindex?: boolean; promo?: boolean }
+const { titre, description, jsonLd, noindex = false, promo = false } = Astro.props;
 const chemin = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const canonical = new URL(chemin, Astro.site).href;
 const og = new URL('/og.jpg', Astro.site).href;
@@ -24,6 +27,7 @@ const og = new URL('/og.jpg', Astro.site).href;
     <title>{titre}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <script is:inline src="/intro.js"></script>
     <meta name="theme-color" content="#060b1f" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -43,10 +47,13 @@ const og = new URL('/og.jpg', Astro.site).href;
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body>
+    <Intro />
     <a class="evitement" href="#contenu">Aller au contenu</a>
     <Header />
     <main id="contenu"><slot /></main>
     <Footer />
+    <BarreMobile />
+    <Appli auto={promo} />
     <Commander />
     <script src="../scripts/site.ts"></script>
   </body>

@@ -18,6 +18,8 @@ export const site = {
     itineraire:
       'https://www.google.com/maps/dir/?api=1&destination=71%20rue%20de%20la%20R%C3%A9publique%2C%2092800%20Puteaux',
   },
+  // Liens des stores : null tant que l'application n'est pas sortie
+  appli: { ios: null as string | null, android: null as string | null },
   societe: {
     raisonSociale: 'KF PUTEAUX',
     forme: 'Société par actions simplifiée (SAS)',

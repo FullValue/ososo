@@ -1,0 +1,73 @@
+---
+// Fiche détaillée de chaque plat, ouverte depuis la carte. L'adresse /carte#cuisse mène droit à la fiche.
+import { Image } from 'astro:assets';
+import { photo } from '../data/images';
+import { euros } from '../data/site';
+import { poulets, accompagnements, desserts, formule } from '../data/menu';
+const plats = [
+  ...poulets.map((p) => ({ ...p, famille: 'Les poulets' })),
+  ...accompagnements.map((p) => ({ ...p, famille: 'Les accompagnements' })),
+  ...desserts.map((p) => ({ ...p, famille: 'Le dessert' })),
+];
+const auMenu = (id: string) => formule.viandes.find((v) => v.id === id)?.label ?? formule.accompagnements.find((a) => a.id === id)?.label;
+---
+<dialog id="fiche" aria-label="Détail du plat">
+  <button type="button" class="rond fermer" data-fermer aria-label="Fermer">×</button>
+  <div class="defile">
+    {plats.map((p) => {
+      const img = photo(p.image!);
+      return (
+        <article data-plat={p.id} hidden>
+          <div class="scene"><Image src={img} alt="" width={img.width} loading="lazy" style={`max-width:${Math.min(400, Math.round(img.width * 1.25))}px`} /></div>
+          <div class="infos">
+            <p class="famille">{p.famille}</p>
+            <h2 class="bloc" aria-label={p.nom}>{p.titre[0]}{p.titre[1] && <span>{p.titre[1]}</span>}</h2>
+            {p.detail && <p class="detail">{p.detail}</p>}
+            <p class="prix">{euros(p.prix)}</p>
+            {auMenu(p.id) && <a class="menu" href="/#menu">Aussi dans le menu à {euros(formule.prix)}</a>}
+            <h3>Allergènes</h3>
+            {p.allergenes
+              ? <ul class="puces">{p.allergenes.map((a) => <li>{a}</li>)}</ul>
+              : <p class="inconnu">Pas encore renseigné. Demande à l'équipe avant de commander.</p>}
+            <button type="button" class="btn btn-nuit" data-commander>Commander</button>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <div class="fleches">
+    <button type="button" class="rond" data-pas="-1" aria-label="Plat précédent">←</button>
+    <button type="button" class="rond" data-pas="1" aria-label="Plat suivant">→</button>
+  </div>
+</dialog>
+<style>
+  dialog { border: 0; padding: 0; width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border-radius: 18px; background: var(--creme); color: var(--nuit); box-shadow: 0 0 0 5px var(--nuit), 0 30px 80px #000a; margin: auto; overflow: hidden; }
+  dialog::backdrop { background: #060b1fcc; }
+  .defile { max-height: calc(100dvh - 24px); overflow-y: auto; }
+  article { display: grid; grid-template-columns: 1fr 1fr; min-height: 440px; }
+  article[hidden] { display: none; }
+  .scene { display: grid; place-items: center; padding: 32px 20px; background-color: var(--orange); background-image: var(--trame-orange); background-size: 8px 8px; }
+  .scene :global(img) { width: 100%; height: auto; max-height: 340px; object-fit: contain; filter: drop-shadow(0 18px 14px #3b140077); }
+  dialog[open] article:not([hidden]) .scene :global(img) { animation: surgit .45s cubic-bezier(.2, 1.5, .4, 1); }
+  @keyframes surgit { from { transform: scale(.6) rotate(-14deg); opacity: 0; } }
+  .infos { padding: 36px 28px 88px; }
+  p { margin: 0; }
+  .famille { font-weight: 700; color: var(--bordeaux); margin-bottom: 14px; }
+  .bloc { font-size: clamp(2.7rem, 6vw, 3.7rem); margin: 0 0 14px; } .bloc span { display: block; font-size: .66em; }
+  .detail { font-weight: 700; font-size: 1.1875rem; margin-bottom: 12px; }
+  .prix { font-size: 2.1rem; margin: 4px 0 14px; }
+  .menu { display: block; width: fit-content; color: var(--bordeaux); font-weight: 700; padding: 6px 0; text-underline-offset: 4px; }
+  h3 { font: 700 1.35rem/1 var(--titre); margin: 14px 0 8px; }
+  .puces { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 22px; }
+  .puces li { background: var(--jaune); font-weight: 700; padding: 3px 11px; border-radius: 99px; }
+  .inconnu { margin-bottom: 22px; }
+  .rond { width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--nuit); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; transition: transform .15s; }
+  .rond:hover { transform: scale(1.08); }
+  .fermer { position: absolute; right: 12px; top: 12px; z-index: 2; }
+  .fleches { position: absolute; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  @media (max-width: 640px) {
+    article { grid-template-columns: 1fr; min-height: 0; }
+    .scene { padding: 26px 20px 18px; } .scene :global(img) { max-height: 210px; }
+    .infos { padding: 24px 22px 84px; }
+  }
+</style>

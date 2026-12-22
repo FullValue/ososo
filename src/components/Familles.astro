@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../data/images';
+const familles = [
+  { href: '/carte#poulets', nom: 'Poulets', image: 'cuisse', fond: 'orange' },
+  { href: '/carte#accompagnements', nom: 'Accompagnements', image: 'riz', fond: 'bordeaux' },
+  { href: '/carte#boissons', nom: 'Boissons', image: 'canette', fond: 'nuit' },
+  { href: '/carte#sauces', nom: 'Dessert et sauces', image: 'tiramisu', fond: 'jaune' },
+];
+---
+<ul>
+  {familles.map((f) => (
+    <li><a href={f.href} class={f.fond}><Image src={photo(f.image)} alt="" width={Math.min(420, photo(f.image).width)} loading="lazy" /><span>{f.nom}</span></a></li>
+  ))}
+</ul>
+<style>
+  ul { list-style: none; margin: clamp(90px, 10vw, 130px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  a { position: relative; display: flex; align-items: end; height: 190px; padding: 16px 18px; border-radius: 16px; text-decoration: none; color: #fff; box-shadow: 0 0 0 4px var(--nuit), 0 9px 0 4px var(--nuit); transition: transform .2s, box-shadow .2s; }
+  a:hover { transform: translateY(-4px); box-shadow: 0 0 0 4px var(--nuit), 0 13px 0 4px var(--nuit); }
+  a:active { transform: translateY(6px); box-shadow: 0 0 0 4px var(--nuit), 0 3px 0 4px var(--nuit); }
+  a :global(img) { position: absolute; left: 50%; bottom: 58px; width: auto; height: 172px; max-width: 86%; object-fit: contain; transform: translateX(-50%); filter: drop-shadow(0 12px 8px #0007); transition: transform .35s cubic-bezier(.2, 1.6, .4, 1); }
+  a:hover :global(img) { transform: translateX(-50%) translateY(-12px) rotate(-6deg) scale(1.08); }
+  span { position: relative; font: 700 1.6rem/1 var(--titre); text-transform: uppercase; }
+  .orange, .jaune { color: var(--nuit); } .jaune { background: var(--jaune); } .bordeaux { background: var(--bordeaux); }
+  @media (max-width: 960px) { ul { grid-template-columns: 1fr 1fr; gap: 70px 16px; } }
+  @media (max-width: 480px) { a { height: 150px; padding: 12px; } a :global(img) { height: 138px; bottom: 50px; } span { font-size: 1.3rem; } }
+</style>

@@ -21,6 +21,7 @@ const { liens, adresse } = site;
     <ul aria-label="Informations">
       <li><a href="/carte">La carte</a></li>
       <li><a href="/allergenes">Allergènes</a></li>
+      <li><button type="button" data-appli-ouvrir>L'appli O'Soso</button></li>
       <li><a href="/mentions-legales">Mentions légales</a></li>
       <li><a href="/confidentialite">Confidentialité</a></li>
     </ul>
@@ -34,7 +35,8 @@ const { liens, adresse } = site;
   address { font-style: normal; line-height: 1.6; }
   ul { list-style: none; margin: 0; padding: 0; }
   a { color: #fff; display: inline-block; padding: 5px 0; text-decoration-color: var(--orange); text-underline-offset: 4px; }
-  a:hover { color: var(--jaune); }
+  button { border: 0; background: none; color: #fff; font: inherit; padding: 5px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+  a:hover, button:hover { color: var(--jaune); }
   .bas { max-width: 1320px; margin: 32px auto 0; font-size: .9375rem; color: #b9c0dc; }
   @media (max-width: 860px) { .in { grid-template-columns: 1fr 1fr; } }
 </style>

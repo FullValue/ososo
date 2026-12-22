@@ -1,24 +1,50 @@
 ---
 import { site } from '../data/site';
+const { liens, adresse, telephone } = site;
 ---
 <dialog id="commander" aria-labelledby="commander-titre">
   <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
   <h2 id="commander-titre" class="bloc">T'as faim ?</h2>
-  <p>Choisis ton appli pour la livraison, ou passe nous voir.</p>
-  <a class="appli uber" href={site.liens.uberEats} rel="noopener">Uber Eats</a>
-  <a class="appli roo" href={site.liens.deliveroo} rel="noopener">Deliveroo</a>
-  <a class="appli place" href={site.liens.itineraire} rel="noopener">Sur place ou à emporter<small>{site.adresse.rue}, {site.adresse.ville}</small></a>
-  <p class="note">Les prix sur les applis de livraison sont différents de ceux du restaurant.</p>
+  <p class="rappel" data-rappel hidden></p>
+  <fieldset>
+    <legend>Tu manges où ?</legend>
+    <label><input type="radio" name="mode" value="livraison" checked /><span>Livraison</span></label>
+    <label><input type="radio" name="mode" value="emporter" /><span>À emporter</span></label>
+    <label><input type="radio" name="mode" value="place" /><span>Sur place</span></label>
+  </fieldset>
+  <div class="volet livraison">
+    <a class="appli uber" href={liens.uberEats} rel="noopener">Uber Eats</a>
+    <a class="appli roo" href={liens.deliveroo} rel="noopener">Deliveroo</a>
+    <p class="note">Les prix sur les applis de livraison sont différents de ceux du restaurant.</p>
+  </div>
+  <div class="volet resto">
+    <p>{adresse.rue}, {adresse.cp} {adresse.ville}<br />Tous les jours, {site.horaires.ouverture}h à {site.horaires.fermeture}h <b data-etat hidden></b></p>
+    <a class="appli nuit-uni" href={liens.itineraire} rel="noopener">Y aller</a>
+    {telephone && <a class="appli blanc" href={`tel:${telephone.replace(/\s/g, '')}`}>Appeler le {telephone}</a>}
+    <p class="note">Tu commandes directement au restaurant.</p>
+  </div>
 </dialog>
 <style>
-  dialog { border: 0; padding: 36px 28px 24px; width: min(440px, calc(100vw - 32px)); border-radius: 18px; background-color: var(--orange); background-image: var(--trame-orange); background-size: 8px 8px; color: var(--nuit); box-shadow: 0 0 0 5px var(--nuit), 0 30px 80px #000a; margin: auto; }
+  dialog { border: 0; padding: 36px 28px 24px; width: min(460px, calc(100vw - 32px)); border-radius: 18px; background-color: var(--orange); background-image: var(--trame-orange); background-size: 8px 8px; color: var(--nuit); box-shadow: 0 0 0 5px var(--nuit), 0 30px 80px #000a; margin: auto; }
   dialog::backdrop { background: #060b1fcc; }
-  h2 { font-size: 3.25rem; margin: 0 0 14px; }
-  p { margin: 0 0 18px; font-weight: 700; font-size: 1.125rem; }
+  dialog[open] { animation: entre .3s cubic-bezier(.2, 1.3, .4, 1); }
+  @keyframes entre { from { transform: translateY(40px) scale(.94); opacity: 0; } }
+  h2 { font-size: 3.25rem; margin: 0 0 18px; }
+  p { margin: 0 0 14px; font-weight: 700; font-size: 1.125rem; }
+  .rappel { background: var(--creme); border-radius: 10px; padding: 10px 14px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--nuit); border-radius: 10px; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  label { position: relative; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: block; margin: 4px; padding: 11px 2px; text-align: center; color: #fff; font-weight: 700; border-radius: 7px; transition: background .15s; }
+  input:checked + span { background: var(--jaune); color: var(--nuit); }
+  input:focus-visible + span { outline: 3px solid #fff; outline-offset: 1px; }
+  .volet { display: none; min-height: 190px; }
+  dialog:has(input[value='livraison']:checked) .livraison, dialog:not(:has(input[value='livraison']:checked)) .resto { display: block; }
   .appli { display: block; padding: 15px 20px; margin-bottom: 10px; border-radius: 10px; font-weight: 700; font-size: 1.25rem; text-decoration: none; transition: transform .15s; }
   .appli:hover { transform: translateX(5px); }
-  .uber { background: #06c167; color: #000; } .roo { background: #00ccbc; color: #000; } .place { background: var(--nuit); color: #fff; }
-  small { display: block; font-size: 1rem; font-weight: 500; }
+  .uber { background: #06c167; color: #000; } .roo { background: #00ccbc; color: #000; } .nuit-uni { background: var(--nuit); color: #fff; } .blanc { background: #fff; color: var(--nuit); }
+  b { background: var(--jaune); padding: 1px 9px; border-radius: 5px; margin-left: 4px; } b[data-ferme] { background: var(--bordeaux); color: #fff; }
   .note { font-size: 1rem; font-weight: 500; margin: 14px 0 0; }
   .fermer { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--nuit); color: #fff; font-size: 1.75rem; line-height: 1; cursor: pointer; }
 </style>

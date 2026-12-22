@@ -3,20 +3,20 @@ import { Image } from 'astro:assets';
 import { photo } from '../data/images';
 import { euros } from '../data/site';
 import type { Produit } from '../data/menu';
-interface Props { p: Produit; allergenes?: boolean; grand?: boolean; niveau?: 'h2' | 'h3' }
-const { p, allergenes = false, grand = false, niveau: H = 'h3' } = Astro.props;
+interface Props { p: Produit; grand?: boolean; ancre?: boolean; niveau?: 'h2' | 'h3' }
+const { p, ancre = false, grand = false, niveau: H = 'h3' } = Astro.props;
 ---
-<li class:list={['produit', { grand }]}>
+<li class:list={['produit', { grand }]} id={ancre ? p.id : undefined}>
   <div class="visuel">
-    {p.image && <Image src={photo(p.image)} alt="" widths={[240, 360, 480, 680].filter((w) => w <= photo(p.image!).width).concat(photo(p.image).width)} sizes={grand ? '(max-width: 700px) 90vw, 560px' : '(max-width: 700px) 45vw, 260px'} />}
+    {p.image && <Image src={photo(p.image)} alt="" widths={[240, 360, 480, 680].filter((w) => w <= photo(p.image!).width).concat(photo(p.image).width)} loading={grand ? 'eager' : 'lazy'} sizes={grand ? '(max-width: 700px) 90vw, 560px' : '(max-width: 700px) 45vw, 260px'} />}
     <span class="prix">{euros(p.prix)}</span>
   </div>
   <H class="bloc" aria-label={p.nom}>{p.titre[0]}{p.titre[1] && <span>{p.titre[1]}</span>}</H>
   {p.detail && <p class="detail">{p.detail}</p>}
-  {allergenes && <p class="aller">{p.allergenes ? `Allergènes : ${p.allergenes.join(', ').toLowerCase()}` : 'Allergènes : demande à l’équipe'}</p>}
+  <a class="ouvre" href={`/carte#${p.id}`} data-fiche={p.id} aria-label={`${p.nom}, ${euros(p.prix)} : voir le détail`}><i aria-hidden="true">+</i></a>
 </li>
 <style>
-  .produit { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+  .produit { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
   .visuel { position: relative; width: 100%; height: clamp(130px, 15vw, 200px); display: grid; place-items: center; }
   .visuel::before { content: ''; position: absolute; inset: auto 12% 2% 12%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, #3b140066, transparent); }
   .visuel :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1); }
@@ -25,8 +25,15 @@ const { p, allergenes = false, grand = false, niveau: H = 'h3' } = Astro.props;
   .bloc { font-size: clamp(1.7rem, 2.5vw, 2.4rem); margin: 18px 0 0; }
   .bloc span { display: block; font-size: .66em; }
   p { margin: 10px 0 0; font-weight: 700; line-height: 1.3; }
-  .aller { font-weight: 500; margin-top: 4px; }
-  .detail + .aller { margin-top: 2px; }
+  .ouvre { position: absolute; inset: -10px; border-radius: 16px; }
+  .ouvre i { position: absolute; right: 10px; top: 4px; width: 36px; height: 36px; border-radius: 50%; background: var(--nuit); color: var(--jaune); font: 700 1.7rem/38px var(--titre); text-align: center; transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); }
+  .produit:hover .ouvre i { transform: rotate(90deg) scale(1.12); }
+  .produit:active :global(img) { transform: scale(.95); }
+  /* Les plats surgissent au défilement, sans JavaScript */
+  @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+    .visuel :global(img) { animation: pose linear backwards; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+    @keyframes pose { from { translate: 0 46px; scale: .8; rotate: -9deg; } }
+  } }
   .grand .visuel { height: clamp(210px, 29vw, 400px); }
   .grand .bloc { font-size: clamp(2.6rem, 5vw, 4.5rem); }
   .grand .prix { font-size: clamp(1.7rem, 3vw, 2.6rem); right: 6%; bottom: 4%; }
