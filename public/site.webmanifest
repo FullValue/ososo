@@ -1,0 +1,1 @@
+{ "name": "O'Soso Poulet", "short_name": "O'Soso", "lang": "fr", "start_url": "/", "display": "browser", "background_color": "#060b1f", "theme_color": "#060b1f", "icons": [{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }] }

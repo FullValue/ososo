@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Compose from '../components/Compose.astro';
+import Produit from '../components/Produit.astro';
+import Plan from '../components/Plan.astro';
+import { poulets } from '../data/menu';
+import { restaurant } from '../data/schema';
+const rois = poulets.slice(0, 2);
+const vedettes = ['cuisse', 'tenders', 'donut', 'brick'].map((id) => poulets.find((p) => p.id === id)!);
+const bande = Array.from({ length: 8 });
+---
+<Base titre="O'Soso Poulet, poulet braisé halal à Puteaux (92)" description="Poulet entier braisé à 8 €, demi-poulet à 4,50 €, menu complet à 7,50 €. O'Soso Poulet, 71 rue de la République à Puteaux, tous les jours de 11h à 23h." jsonLd={restaurant(Astro.site!)}>
+  <Hero />
+  <div class="bande" aria-hidden="true"><div>{bande.map(() => <span>Ici, le poulet est roi</span>)}</div></div>
+
+  <section class="zone creme rois">
+    <div class="in">
+      <ul class="duo">{rois.map((p) => <Produit p={p} grand niveau="h2" />)}</ul>
+    </div>
+  </section>
+
+  <Compose />
+
+  <section class="zone creme">
+    <div class="in">
+      <h2 class="bloc rouge envie">Et pour les petites faims</h2>
+      <ul class="grille">{vedettes.map((p) => <Produit p={p} />)}</ul>
+      <p class="suite"><a class="btn btn-nuit" href="/carte">Toute la carte</a></p>
+    </div>
+  </section>
+
+  <Plan />
+
+  <section class="zone creme">
+    <div class="in faq">
+      <h2 class="bloc rouge">On te répond</h2>
+      <div>
+        <details open><summary>Le poulet est-il halal ?</summary><p>Oui, toute la carte d'O'Soso Poulet est halal.</p></details>
+        <details><summary>C'est ouvert quand ?</summary><p>Tous les jours de 11h à 23h, dimanche compris.</p></details>
+        <details><summary>On peut manger sur place ?</summary><p>Oui. Tu peux aussi emporter ta commande ou te faire livrer avec Uber Eats et Deliveroo.</p></details>
+        <details><summary>Qu'est-ce qu'il y a dans le menu à 7,50 € ?</summary><p>Une viande (2 saucisses, 1 cuisse, 3 pilons ou 4 ailes), un accompagnement et une boisson.</p></details>
+        <details><summary>J'ai une allergie, je fais comment ?</summary><p>Regarde le <a href="/allergenes">tableau des allergènes</a> et préviens l'équipe avant de commander.</p></details>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .bande { background: var(--orange); overflow: hidden; border-block: 5px solid var(--nuit); position: relative; z-index: 2; box-shadow: 0 -5px 0 var(--bordeaux), 0 5px 0 var(--bordeaux); transform: rotate(-1.4deg) scaleX(1.03); margin: -22px 0; }
+  .bande div { display: flex; width: max-content; animation: defile 34s linear infinite; }
+  .bande span { font: 700 1.95rem/1 var(--titre); text-transform: uppercase; padding: 14px 0 10px 28px; white-space: nowrap; }
+  .bande span::after { content: ''; display: inline-block; width: .5em; height: .5em; background: var(--bordeaux); transform: rotate(45deg); margin-left: 28px; vertical-align: .14em; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+  .rois { overflow: clip; padding-top: clamp(80px, 9vw, 120px); }
+  .duo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px clamp(24px, 5vw, 72px); align-items: end; }
+  .envie { font-size: clamp(2.5rem, 6vw, 4.8rem); margin: 0 0 clamp(36px, 5vw, 60px); }
+  .suite { text-align: center; margin: 56px 0 0; }
+  .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; align-items: start; }
+  .faq h2 { font-size: clamp(2.7rem, 5.4vw, 4.6rem); margin: 0; }
+  details { border-bottom: 3px solid var(--nuit); }
+  summary { font: 700 1.6rem/1.1 var(--titre); padding: 18px 44px 15px 0; cursor: pointer; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 6px; top: 12px; font-size: 2.1rem; color: var(--bordeaux); }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 0; padding: 0 0 20px; font-size: 1.1875rem; max-width: 60ch; }
+  details a { color: var(--bordeaux); font-weight: 700; }
+  @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .duo { grid-template-columns: 1fr; } }
+</style>

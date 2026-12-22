@@ -1,0 +1,14 @@
+# Site vitrine (prestation A du devis)
+
+## Critères d'acceptation
+- [x] Design aux couleurs de l'enseigne, d'après les affiches : captures 390 et 1440 px
+- [x] Responsive, sans défilement horizontal : mesuré à 360, 390, 768, 1024 et 1440 px
+- [x] Concept, produits et carte complète avec prix : `npm test`
+- [x] Adresse, horaires, plan, transports, livraison : page d'accueil
+- [x] Allergènes conformes à la fiche du restaurant : page `/allergenes`
+- [x] Mentions légales et confidentialité
+- [ ] Informations légales manquantes fournies : `npm run check:prod`
+- [ ] Mise en ligne, après accord
+
+## Hors périmètre
+Commande en ligne, compte client, fidélité, QR codes, back-office, SumUp : prestation B, application mobile.

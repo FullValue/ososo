@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const s = site.societe;
+---
+<Base titre="Mentions légales | O'Soso Poulet" description="Mentions légales du site O'Soso Poulet : éditeur KF PUTEAUX, SIRET, hébergeur, propriété intellectuelle.">
+  <section class="zone creme"><div class="texte">
+    <h1 class="bloc rouge page-titre" style="font-size:clamp(2.6rem,7vw,4.6rem)">Mentions légales</h1>
+    <h2>Éditeur du site</h2>
+    <p>{s.raisonSociale}, {s.forme}{s.capital && ` au capital de ${s.capital}`}<br />Enseigne : {site.nom}<br />Siège social : {s.siege}<br />SIREN : {s.siren}, RCS Nanterre<br />SIRET : {s.siret}<br />TVA intracommunautaire : {s.tva}
+      {site.telephone && <><br />Téléphone : {site.telephone}</>}{site.email && <><br />E-mail : <a href={`mailto:${site.email}`}>{site.email}</a></>}</p>
+    <h2>Directeur de la publication</h2><p>{s.president}, président de {s.raisonSociale}.</p>
+    <h2>Hébergeur</h2><p>{site.hebergeur.nom}<br />{site.hebergeur.adresse}<br /><a href={site.hebergeur.site} rel="noopener">{site.hebergeur.site.replace('https://', '')}</a></p>
+    <h2>Contenus</h2><p>Le logo, les textes et les visuels du site sont réservés à {s.raisonSociale}. Toute reprise demande son accord écrit. Les marques citées appartiennent à leurs propriétaires. Les photos ne sont pas contractuelles.</p>
+    <p>Le plan du quartier utilise les données <a href="https://www.openstreetmap.org/copyright" rel="noopener">© les contributeurs OpenStreetMap</a>, sous licence ODbL.</p>
+    <h2>Prix</h2><p>Les prix affichés sont en euros, toutes taxes comprises, et s'appliquent au restaurant. Les plateformes de livraison affichent leurs propres prix.</p>
+  </div></section>
+</Base>

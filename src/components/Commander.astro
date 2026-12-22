@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site';
+---
+<dialog id="commander" aria-labelledby="commander-titre">
+  <button type="button" class="fermer" data-fermer aria-label="Fermer">×</button>
+  <h2 id="commander-titre" class="bloc">T'as faim ?</h2>
+  <p>Choisis ton appli pour la livraison, ou passe nous voir.</p>
+  <a class="appli uber" href={site.liens.uberEats} rel="noopener">Uber Eats</a>
+  <a class="appli roo" href={site.liens.deliveroo} rel="noopener">Deliveroo</a>
+  <a class="appli place" href={site.liens.itineraire} rel="noopener">Sur place ou à emporter<small>{site.adresse.rue}, {site.adresse.ville}</small></a>
+  <p class="note">Les prix sur les applis de livraison sont différents de ceux du restaurant.</p>
+</dialog>
+<style>
+  dialog { border: 0; padding: 36px 28px 24px; width: min(440px, calc(100vw - 32px)); border-radius: 18px; background-color: var(--orange); background-image: var(--trame-orange); background-size: 8px 8px; color: var(--nuit); box-shadow: 0 0 0 5px var(--nuit), 0 30px 80px #000a; margin: auto; }
+  dialog::backdrop { background: #060b1fcc; }
+  h2 { font-size: 3.25rem; margin: 0 0 14px; }
+  p { margin: 0 0 18px; font-weight: 700; font-size: 1.125rem; }
+  .appli { display: block; padding: 15px 20px; margin-bottom: 10px; border-radius: 10px; font-weight: 700; font-size: 1.25rem; text-decoration: none; transition: transform .15s; }
+  .appli:hover { transform: translateX(5px); }
+  .uber { background: #06c167; color: #000; } .roo { background: #00ccbc; color: #000; } .place { background: var(--nuit); color: #fff; }
+  small { display: block; font-size: 1rem; font-weight: 500; }
+  .note { font-size: 1rem; font-weight: 500; margin: 14px 0 0; }
+  .fermer { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--nuit); color: #fff; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+</style>

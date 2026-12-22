@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import poulet from '../assets/poulet-hero.png';
+import pilon from '../assets/pilon-hero.png';
+import ailes from '../assets/ailes-hero.png';
+---
+<section class="hero nuit">
+  <div class="trainees" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="colline" aria-hidden="true"><span>Trop bon Trop bon Trop bon</span><span>Trop bon Trop bon Trop bon</span></div>
+  <Image class="ailes" src={ailes} alt="" widths={[300, 520, 756]} sizes="(max-width: 860px) 32vw, 22vw" loading="eager" />
+  <div class="mots">
+    <h1>
+      <span class="sr">Le goût qui rend accro</span>
+      <span class="ligne" aria-hidden="true">Le goût qui rend</span>
+      <span class="accro" aria-hidden="true" data-accro>
+        <b>A</b>
+        <b class="rouleau"><i>C<br />E<br />L<br />C<br />T<br />E<br />C</i></b>
+        <b class="rouleau r2"><i>C<br />T<br />E<br />C<br />L<br />E<br />C</i></b>
+        <b>R</b><b>O</b>
+      </span>
+    </h1>
+    <p>Poulet braisé halal à Puteaux.<br />Sur place, à emporter ou en livraison.</p>
+    <div class="actions">
+      <a class="btn btn-or" href="/carte">Voir la carte</a>
+      <button class="btn btn-ligne" type="button" data-commander>Commander</button>
+    </div>
+  </div>
+  <Image class="pilon" src={pilon} alt="Pilon de poulet grillé" widths={[360, 640, 960, 1271]} sizes="(max-width: 860px) 56vw, 36vw" loading="eager" />
+  <Image class="poulet" src={poulet} alt="Poulet entier braisé" widths={[420, 700, 1000, 1192]} sizes="(max-width: 860px) 66vw, 40vw" loading="eager" fetchpriority="high" />
+</section>
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero { position: relative; overflow: hidden; min-height: clamp(600px, calc(100svh - 92px), 900px); display: grid; align-items: start; justify-items: center; padding: clamp(40px, 8vh, 88px) var(--marge); isolation: isolate; }
+  .trainees { position: absolute; inset: 0; z-index: -3; filter: blur(16px); }
+  .trainees i { position: absolute; left: -10%; width: 120%; height: 74px; transform: rotate(9deg); background: linear-gradient(90deg, transparent, #f99d12aa 18%, transparent 34%, #f99d1288 62%, transparent 88%); }
+  .trainees i:nth-child(1) { top: 36%; } .trainees i:nth-child(2) { top: 24%; background: linear-gradient(90deg, #cfd8f066, transparent 30%, #cfd8f05c 55%, transparent 80%); } .trainees i:nth-child(3) { top: 50%; opacity: .6; }
+  .colline { position: absolute; left: -12%; right: -12%; bottom: 0; height: 31%; z-index: -2; border-radius: 50% 50% 0 0 / 62% 62% 0 0; border-top: 7px solid var(--jaune); overflow: hidden; background-color: #d9620c; background-image: var(--trame-orange); background-size: 8px 8px; padding: 60px 14% 0; }
+  .colline span { display: block; white-space: nowrap; font: 900 9rem/.8 var(--titre); text-transform: uppercase; color: transparent; -webkit-text-stroke: 2px #ffd34f; opacity: .55; }
+  .colline span + span { transform: translateX(-3.2em); }
+  .ailes, .pilon, .poulet { position: absolute; height: auto; }
+  .ailes { left: 0; top: 0; width: 21vw; max-width: 330px; z-index: -1; }
+  .pilon { left: 0; bottom: 0; width: 35vw; max-width: 590px; filter: drop-shadow(0 18px 18px #2a0c0099); animation: gauche .7s .1s cubic-bezier(.2, 1.2, .3, 1) backwards; }
+  .poulet { right: 0; bottom: 3%; width: 39vw; max-width: 650px; filter: drop-shadow(0 22px 18px #2a0c00aa); animation: droite .7s .1s cubic-bezier(.2, 1.2, .3, 1) backwards; }
+  @keyframes gauche { from { transform: translateX(-70%) rotate(-14deg); } }
+  @keyframes droite { from { transform: translateX(75%) rotate(10deg); } }
+
+  .mots { text-align: center; position: relative; z-index: 1; }
+  h1 { margin: 0; font: 900 clamp(3rem, 8.4vw, 8rem)/.86 var(--titre); text-transform: uppercase; transform: rotate(-3deg); }
+  .ligne { display: block; font-size: .62em; font-style: normal; transform: skewX(-7deg); text-shadow: 0 0 26px #7ea8ff88; }
+  .accro { --h: .74em; display: inline-flex; gap: .035em; margin-top: .14em; padding: .13em .2em .1em; font-size: 1.62em; line-height: var(--h); background: var(--nuit); border-radius: .16em; transform: skewX(-7deg); box-shadow: 0 0 0 3px #fff, 0 .1em 0 3px #000b2a, 0 .1em 0 6px #fff, 0 0 60px #ffc93155; cursor: pointer; user-select: none; }
+  .accro b { font-weight: 900; height: var(--h); overflow: hidden; display: block; }
+  .rouleau i { display: block; font-style: normal; color: var(--jaune); text-align: center; line-height: var(--h); transform: translateY(calc(var(--h) * -6)); }
+  .tourne .rouleau i { animation: rouleau 1.5s cubic-bezier(.15, .7, .2, 1.04); }
+  .tourne .r2 i { animation-duration: 2s; }
+  @keyframes rouleau { from { transform: translateY(0); } }
+  p { font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 700; line-height: 1.35; margin: 34px 0 22px; text-shadow: 0 1px 12px var(--nuit); }
+  .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .hero { min-height: clamp(610px, calc(100svh - 110px), 760px); padding-top: 52px; }
+    h1 { font-size: clamp(3rem, 17.6vw, 7rem); }
+    .actions { gap: 10px; flex-wrap: nowrap; } .actions .btn { font-size: 1.25rem; white-space: nowrap; }
+    .ligne { font-size: .6em; } .accro { font-size: 1.4em; }
+    .ailes { width: 30vw; transform: translate(-28%, -30%); }
+    .pilon { width: 62vw; max-width: 430px; bottom: 0; } .poulet { width: 72vw; max-width: 500px; bottom: 6%; }
+    .colline { height: 30%; } .colline span { font-size: 6rem; }
+    p { margin: 26px 0 18px; }
+  }
+</style>

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { site } from '../data/site';
+const { liens, adresse } = site;
+---
+<footer>
+  <div class="in">
+    <Image src={logo} alt="" width={170} densities={[1, 2]} />
+    <address>
+      <strong>{site.nom}</strong><br />
+      {adresse.rue}<br />{adresse.cp} {adresse.ville}
+      {site.telephone && <><br /><a href={`tel:${site.telephone.replace(/\s/g, '')}`}>{site.telephone}</a></>}
+      <br />Tous les jours, 11h à 23h
+    </address>
+    <ul aria-label="Réseaux sociaux">
+      <li><a href={liens.instagram} rel="noopener">Instagram</a></li>
+      <li><a href={liens.tiktok} rel="noopener">TikTok</a></li>
+      <li><a href={liens.snapchat} rel="noopener">Snapchat</a></li>
+    </ul>
+    <ul aria-label="Informations">
+      <li><a href="/carte">La carte</a></li>
+      <li><a href="/allergenes">Allergènes</a></li>
+      <li><a href="/mentions-legales">Mentions légales</a></li>
+      <li><a href="/confidentialite">Confidentialité</a></li>
+    </ul>
+  </div>
+  <p class="bas">Photos non contractuelles.</p>
+</footer>
+<style>
+  footer { background: var(--nuit); color: #fff; padding: 56px var(--marge) 32px; border-top: 6px solid var(--bordeaux); }
+  .in { max-width: 1320px; margin: auto; display: grid; grid-template-columns: 1.3fr 1.4fr 1fr 1fr; gap: 32px; align-items: start; }
+  img { width: 170px; height: auto; }
+  address { font-style: normal; line-height: 1.6; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  a { color: #fff; display: inline-block; padding: 5px 0; text-decoration-color: var(--orange); text-underline-offset: 4px; }
+  a:hover { color: var(--jaune); }
+  .bas { max-width: 1320px; margin: 32px auto 0; font-size: .9375rem; color: #b9c0dc; }
+  @media (max-width: 860px) { .in { grid-template-columns: 1fr 1fr; } }
+</style>

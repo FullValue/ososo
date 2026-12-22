@@ -1,0 +1,67 @@
+---
+import q from '../data/quartier.json';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { site } from '../data/site';
+---
+<section class="zone nuit" id="venir">
+  <div class="in">
+    <h2 class="bloc">Ton prochain arrêt</h2>
+    <div class="deux">
+      <div class="plan">
+        <svg viewBox="120 60 760 580" role="img" aria-label="Plan du quartier : le restaurant se trouve rue de la République, entre la rue Roque de Fillol et le rond-point de la Liberté" preserveAspectRatio="xMidYMid slice">
+          <rect x="0" y="0" width="1000" height="700" fill="#ece6cf" />
+          <path d={q.park} fill="#b9cf96" />
+          <path d={q.bat} fill="#dbd3b6" />
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d={q.small + q.mid} stroke="#0b1a45" stroke-width="17" /><path d={q.big} stroke="#0b1a45" stroke-width="24" />
+            <path d={q.small + q.mid} stroke="#fff" stroke-width="11" /><path d={q.big} stroke="#f99d12" stroke-width="17" />
+          </g>
+          <g class="rues">
+            <text transform="translate(640 322) rotate(-27)">Rue de la République</text>
+            <text transform="translate(560 640) rotate(-34)">Rue Roque de Fillol</text>
+          </g>
+        </svg>
+        <div class="pin"><Image src={logo} alt="" width={96} densities={[1, 2]} /></div>
+        <a class="osm" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap</a>
+      </div>
+      <div class="infos">
+        <p class="adresse">{site.adresse.rue}<br />{site.adresse.cp} {site.adresse.ville}</p>
+        <p class="heures">Tous les jours, 11h à 23h <span class="etat" data-etat hidden></span></p>
+        <h3>En transports</h3>
+        <ul>
+          <li><b class="m1">1</b><span>Esplanade de La Défense<small>500 m à vol d'oiseau</small></span></li>
+          <li><b class="rer">A</b><b class="rer e">E</b><span>La Défense<small>800 m à vol d'oiseau</small></span></li>
+          <li><b class="t2">T2</b><b class="l">L</b><span>Puteaux<small>800 m à vol d'oiseau</small></span></li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-or" href={site.liens.itineraire} rel="noopener">Itinéraire</a>
+          {site.telephone && <a class="btn btn-ligne" href={`tel:${site.telephone.replace(/\s/g, '')}`}>Appeler</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  h2 { font-size: clamp(2.7rem, 7vw, 5.6rem); margin: 0 0 clamp(32px, 4vw, 52px); }
+  .deux { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(28px, 4vw, 60px); align-items: center; }
+  .plan { position: relative; aspect-ratio: 76 / 58; border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 5px #fff, 9px 9px 0 5px var(--orange); }
+  svg { width: 100%; height: 100%; display: block; }
+  .rues text { font: 700 19px var(--texte); fill: var(--nuit); stroke: #ece6cf; stroke-width: 5px; paint-order: stroke; }
+  .pin { position: absolute; left: 50%; top: 50%; width: clamp(92px, 12vw, 128px); aspect-ratio: 1; border-radius: 50%; background: var(--nuit); display: grid; place-items: center; transform: translate(-50%, -112%); box-shadow: 0 0 0 4px #fff, 0 10px 24px #0008; }
+  .pin::after { content: ''; position: absolute; top: calc(100% + 1px); left: 50%; border: 11px solid transparent; border-top: 15px solid #fff; transform: translateX(-50%); }
+  .pin img { width: 74%; height: auto; }
+  .osm { position: absolute; right: 0; bottom: 0; background: #fffd; color: var(--nuit); font-size: .8125rem; padding: 3px 8px; }
+  .adresse { font: 700 clamp(2.1rem, 3.4vw, 2.9rem)/.95 var(--titre); text-transform: uppercase; margin: 0 0 14px; }
+  .heures { font-size: 1.3rem; font-weight: 700; margin: 0; }
+  .etat { display: inline-block; margin-left: 6px; padding: 1px 12px; border-radius: 6px; background: var(--jaune); color: var(--nuit); }
+  .etat[data-ferme] { background: var(--bordeaux); color: #fff; }
+  h3 { font: 700 1.5rem/1 var(--titre); margin: 30px 0 12px; color: var(--jaune); }
+  ul { list-style: none; margin: 0 0 28px; padding: 0; }
+  li { display: flex; align-items: center; gap: 7px; padding: 8px 0; font-weight: 700; font-size: 1.125rem; }
+  li span { margin-left: 6px; line-height: 1.25; } small { display: block; font-weight: 500; font-size: 1rem; color: #c4cbe6; }
+  li b { min-width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #ffcd00; color: #000; flex: none; }
+  li .rer { background: #e3051c; color: #fff; } li .e { background: #b94e9a; } li .t2 { background: #fff; color: #a3238f; border-radius: 5px; } li .l { background: #cec73d; border-radius: 8px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 860px) { .deux { grid-template-columns: 1fr; } }
+</style>

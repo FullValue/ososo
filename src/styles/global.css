@@ -1,0 +1,73 @@
+:root {
+  --nuit: #060b1f;
+  --marine: #0b1a45;
+  --orange: #f99d12;
+  --jaune: #ffc931;
+  --creme: #ece6cf;
+  --bordeaux: #7c1406;
+  --marge: clamp(16px, 4vw, 48px);
+  --titre: 'Passion One', Impact, sans-serif;
+  --texte: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  /* Trames d'impression, reprises des affiches */
+  --trame-orange: radial-gradient(circle at 25% 25%, #ffcf3a 1.4px, transparent 1.9px), radial-gradient(circle at 75% 75%, #ee7d08 1.4px, transparent 1.9px);
+  --trame-creme: radial-gradient(circle at 25% 25%, #cfc8ac 1.3px, transparent 1.8px), radial-gradient(circle at 75% 75%, #cfc8ac 1.3px, transparent 1.8px);
+  --trame-nuit: radial-gradient(circle at 25% 25%, #17387388 1.2px, transparent 1.7px), radial-gradient(circle at 75% 75%, #17387388 1.2px, transparent 1.7px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 500 1.0625rem/1.5 var(--texte); color: var(--nuit); background: var(--nuit); }
+/* Les titres inclinés et la bande dépassent : on coupe ici, pas sur body (sinon le mobile élargit la page) */
+main, footer { overflow-x: clip; }
+img { max-width: 100%; }
+h1, h2, h3 { text-wrap: balance; }
+:focus-visible { outline: 4px solid var(--jaune); outline-offset: 3px; box-shadow: 0 0 0 3px var(--nuit); border-radius: 4px; }
+::selection { background: var(--bordeaux); color: #fff; }
+.evitement { position: absolute; left: 12px; top: -80px; z-index: 50; background: var(--jaune); color: var(--nuit); padding: 12px 18px; font-weight: 700; }
+.evitement:focus { top: 12px; }
+
+/* Lettrage des affiches : blanc, contour marine épais, liseré blanc, relief vers le bas */
+.bloc {
+  font: 900 3rem/.86 var(--titre);
+  text-transform: uppercase;
+  color: #fff;
+  letter-spacing: .012em;
+  -webkit-text-stroke: .17em var(--relief, var(--marine));
+  paint-order: stroke fill;
+  text-shadow: 0 .03em 0 var(--relief, var(--marine)), 0 .06em 0 var(--relief, var(--marine)), 0 .09em 0 var(--relief, var(--marine));
+  filter: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+  transform: rotate(-2.5deg);
+}
+.bloc.rouge { --relief: var(--bordeaux); }
+
+/* Étiquette ardoise des affiches */
+.prix { font: 700 1.55rem/1 var(--titre); color: #f3e6c4; background: #14120f; border: 2px solid #cdb98c; padding: .24em .42em .2em; transform: rotate(-4deg); white-space: nowrap; display: inline-block; box-shadow: 2px 3px 0 #0005; }
+
+.btn { font: 700 1.45rem/1 var(--titre); letter-spacing: .02em; text-transform: uppercase; text-decoration: none; display: inline-block; border: 0; cursor: pointer; padding: .72em 1.05em .62em; border-radius: 8px; transition: transform .15s, box-shadow .15s; }
+.btn-or { background: var(--jaune); color: var(--nuit); box-shadow: 0 4px 0 #c76200; }
+.btn-nuit { background: var(--nuit); color: #fff; box-shadow: 0 4px 0 #0006; }
+.btn-ligne { background: #060b1fb0; color: #fff; box-shadow: inset 0 0 0 3px #fff; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(3px); box-shadow: none; }
+.btn-ligne:active { box-shadow: inset 0 0 0 3px #fff; }
+
+.orange { background-color: var(--orange); background-image: var(--trame-orange); background-size: 8px 8px; }
+.creme { background-color: var(--creme); background-image: var(--trame-creme); background-size: 9px 9px; }
+.nuit { background-color: var(--nuit); background-image: var(--trame-nuit); background-size: 9px 9px; color: #fff; }
+.zone { padding: clamp(56px, 8vw, 104px) var(--marge); }
+.in { max-width: 1240px; margin-inline: auto; }
+
+.grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(36px, 4vw, 56px) clamp(16px, 3vw, 40px); }
+@media (max-width: 960px) { .grille { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .grille { grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-width: 860px) { html { scroll-padding-top: 108px; } }
+
+/* Pages de texte */
+.texte { max-width: 720px; margin-inline: auto; font-size: 1.125rem; line-height: 1.6; }
+.texte h2 { font: 900 1.9rem/1 var(--titre); color: var(--bordeaux); margin: 2em 0 .4em; }
+.texte a { color: var(--bordeaux); font-weight: 700; }
+.page-titre { font-size: clamp(2.9rem, 8vw, 6rem); margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

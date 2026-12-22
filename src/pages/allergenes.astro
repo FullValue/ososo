@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { ALLERGENES, poulets, accompagnements, desserts, sauces, boissons } from '../data/menu';
+const plats = [...poulets, ...accompagnements, ...sauces];
+const inconnus = [...poulets, ...accompagnements, ...sauces, ...desserts, ...boissons].filter((p) => !p.allergenes).map((p) => p.nom);
+---
+<Base titre="Allergènes | O'Soso Poulet, Puteaux" description="Tableau des 14 allergènes à déclaration obligatoire pour chaque plat d'O'Soso Poulet à Puteaux : gluten, lait, moutarde, soja, sésame, œufs et autres.">
+  <section class="zone creme">
+    <div class="in">
+      <h1 class="bloc rouge page-titre">Allergènes</h1>
+      <p class="intro"><strong>Tu as une allergie ? Préviens l'équipe avant de commander.</strong> Les plats sont préparés dans la même cuisine : une contamination croisée est possible.</p>
+      <div class="cadre" tabindex="0" role="region" aria-label="Tableau des allergènes, défilement horizontal">
+        <table>
+          <caption>● présent dans le plat. « À demander » : l'information n'est pas renseignée sur la fiche du restaurant.</caption>
+          <thead><tr><th scope="col">Plat</th>{ALLERGENES.map((a) => <th scope="col"><span>{a}</span></th>)}</tr></thead>
+          <tbody>
+            {plats.map((p) => (
+              <tr><th scope="row">{p.nom}</th>
+                {p.allergenes ? ALLERGENES.map((a) => p.allergenes!.includes(a) ? <td class="oui"><span aria-label="présent">●</span></td> : <td></td>) : <td colspan={ALLERGENES.length} class="inconnu">À demander à l'équipe</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="intro">À demander à l'équipe pour : {inconnus.join(', ').toLowerCase()}.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .intro { font-size: 1.1875rem; max-width: 68ch; margin: 34px 0 28px; }
+  .cadre { overflow-x: auto; background: #fff; border: 4px solid var(--nuit); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; min-width: 940px; }
+  caption { text-align: left; padding: 14px 16px; font-weight: 700; caption-side: bottom; }
+  thead th { background: var(--nuit); color: #fff; height: 128px; vertical-align: bottom; padding: 10px 4px; }
+  thead th span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+  thead th:first-child { text-align: left; padding-left: 16px; }
+  th[scope='row'], thead th:first-child { position: sticky; left: 0; min-width: 150px; }
+  th[scope='row'] { text-align: left; padding: 11px 16px; background: #fff; }
+  td { text-align: center; border-left: 1px solid #d9d2b8; min-width: 46px; }
+  tbody tr:nth-child(odd) > * { background: #f6f1df; }
+  tbody tr > .oui { background: var(--jaune); font-size: 1.25rem; line-height: 1; }
+  .inconnu { font-weight: 700; color: var(--bordeaux); }
+</style>

@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../data/images';
+import { euros } from '../data/site';
+import type { Produit } from '../data/menu';
+interface Props { p: Produit; allergenes?: boolean; grand?: boolean; niveau?: 'h2' | 'h3' }
+const { p, allergenes = false, grand = false, niveau: H = 'h3' } = Astro.props;
+---
+<li class:list={['produit', { grand }]}>
+  <div class="visuel">
+    {p.image && <Image src={photo(p.image)} alt="" widths={[240, 360, 480, 680].filter((w) => w <= photo(p.image!).width).concat(photo(p.image).width)} sizes={grand ? '(max-width: 700px) 90vw, 560px' : '(max-width: 700px) 45vw, 260px'} />}
+    <span class="prix">{euros(p.prix)}</span>
+  </div>
+  <H class="bloc" aria-label={p.nom}>{p.titre[0]}{p.titre[1] && <span>{p.titre[1]}</span>}</H>
+  {p.detail && <p class="detail">{p.detail}</p>}
+  {allergenes && <p class="aller">{p.allergenes ? `Allergènes : ${p.allergenes.join(', ').toLowerCase()}` : 'Allergènes : demande à l’équipe'}</p>}
+</li>
+<style>
+  .produit { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+  .visuel { position: relative; width: 100%; height: clamp(130px, 15vw, 200px); display: grid; place-items: center; }
+  .visuel::before { content: ''; position: absolute; inset: auto 12% 2% 12%; height: 22%; border-radius: 50%; background: radial-gradient(closest-side, #3b140066, transparent); }
+  .visuel :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .35s cubic-bezier(.2, 1.4, .4, 1); }
+  .produit:hover :global(img) { transform: rotate(-4deg) scale(1.07); }
+  .prix { position: absolute; right: 4%; bottom: -6px; }
+  .bloc { font-size: clamp(1.7rem, 2.5vw, 2.4rem); margin: 18px 0 0; }
+  .bloc span { display: block; font-size: .66em; }
+  p { margin: 10px 0 0; font-weight: 700; line-height: 1.3; }
+  .aller { font-weight: 500; margin-top: 4px; }
+  .detail + .aller { margin-top: 2px; }
+  .grand .visuel { height: clamp(210px, 29vw, 400px); }
+  .grand .bloc { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+  .grand .prix { font-size: clamp(1.7rem, 3vw, 2.6rem); right: 6%; bottom: 4%; }
+</style>
